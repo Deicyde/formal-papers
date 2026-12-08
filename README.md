@@ -8,14 +8,18 @@ When a paper invokes a well-known theorem whose proof would require substantial 
 
 ## Formalization Accuracy: Expect Mistakes
 
-The Lean formalizations, documentation, and per-paper notes in this project were generated autonomously by AI systems, and **we expect mistakes in our formalizations** (not claims of errors in the source papers):
+The Lean formalizations, documentation, and per-paper notes in this project were generated autonomously by AI systems, and **we expect there to be mistakes in the formalization process**:
 
 - Although proofs are checked by the Lean 4 kernel (without `sorry`), definitions and theorem statements can still misstate, oversimplify, specialize, or otherwise diverge from the intended informal mathematics.
 - Megatheorem declarations are unproved formal statements of results from the literature, so any misformulation in a megatheorem statement is not caught by proof checking and could affect downstream results that depend on it.
-- **Formalization notes are not claims of errors in the source papers.** Per-paper `README.md` notes record difficulties encountered when translating informal statements into Lean 4; these typically stem from omitted standing conventions, implicit domain assumptions, or informal-to-formal translation mistakes by our AI pipeline.
-- If a work exists in multiple versions, we may not have formalized the most up-to-date version.
+- Formalization notes in each paper's `README.md` record difficulties encountered when translating informal statements into Lean 4, to help readers trace the exact correspondence between the original paper and the formalization. These are overwhelmingly minor issues (typos, omitted standing conventions, implicit hypotheses or domain assumptions, minor notation inconsistencies) or informal-to-formal translation mistakes by our AI pipeline, and should **not** be read as claims of errors in the source papers.
+- If a work exists in multiple versions, we may not have formalized the most up-to-date version; any issues noted in a formalization may already be resolved in later versions.
 
-Please treat all contents of these repositories as experimental research artifacts, and verify definitions, statements, and axiom dependencies carefully before relying on them. If you spot a mistake in our formalizations or have any suggestions, please [file an issue](https://github.com/google-deepmind/formal-papers/issues).
+Our goal is to build reusable Lean libraries, not to audit the mathematical literature. Please treat all contents of these repositories as experimental research artifacts, and verify definitions, statements, and axiom dependencies carefully before relying on them. If you spot a mistake in our formalizations or have any suggestions, please [file an issue](https://github.com/google-deepmind/formal-papers/issues).
+
+### Note for Authors
+
+**There is no expectation that authors spend any time reviewing or responding to these formalizations.** However, if you choose to engage, we welcome issues and pull requests — for example with concrete fixes, pointers to misformalizations, or references to updated versions of a work (see [Reporting Issues](#reporting-issues) below).
 
 ## Quickstart
 
@@ -150,6 +154,13 @@ If you find a bug, formalization discrepancy, misformulated `megatheorem`, citat
 - **`PaperLib`, tooling, build/cache bugs, or general feedback:** open an issue in [`formal-papers`](https://github.com/google-deepmind/formal-papers/issues).
 
 Including the source work (`arXiv` ID or DOI), repository path, and affected Lean module or declaration name helps us triage quickly. Pull requests fixing issues are also welcome; see [`CONTRIBUTING.md`](CONTRIBUTING.md).
+
+## Changelog
+
+- **2026-12-05:** Initial release of PaperLib and ~25k formalized papers across 43 repositories.
+- **2026-12-06:** Populated all period repositories.
+- **2026-12-07:** Updated READMEs to clarify that formalization notes reflect our attempt to formalize a specific source version and are not claims of errors in source papers; fixed some errors in arXiv version metadata.
+- **2026-12-08:** Filtered currently-unused modules from PaperLib.
 
 ## License
 
